@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Next.js と Firebase を使って、Zenn のような技術ブログを作る学習用プロジェクトです。
 
-## Getting Started
+## 1. 技術スタック
 
-First, run the development server:
+| 分類 | 技術 | 用途 |
+|---|---|---|
+| フレームワーク | Next.js | 画面表示・ページ遷移 |
+| 言語 | TypeScript | 型安全に開発するため |
+| UI | shadcn/ui | ボタンやカードなどのUI作成 |
+| CSS | Tailwind CSS | デザイン調整 |
+| 認証 | Supabase | Googleログイン |
+| DB | Supabase | 記事データの保存 |
+| Markdown | react-markdown | Markdown記事の表示 |
+| デプロイ | Vercel | アプリ公開 |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+shadcn/uiのデザインプリセット: `--preset b3RXiD4wl`
+
+## 要件
+
+最初はZennを完全再現せず、基本的なブログ機能を作ります。
+
+### 最初に作る機能
+
+- 記事一覧ページ
+- 記事詳細ページ
+- Markdownで記事表示
+- Googleログイン
+- 記事作成
+- 記事編集
+- 記事削除
+- 公開・非公開の切り替え
+
+### 余裕があれば追加する機能
+
+- タグ機能
+- いいね機能
+- コメント機能
+- ユーザーページ
+- 記事検索
+
+## ちょいムズポイント
+
+### Supabaseの使い方
+
+Supabaseに記事を保存したり、取得したりする処理に慣れる必要があります。
+
+特に、以下の処理が大事です。
+
+- 記事を保存する
+- 記事一覧を取得する
+- 特定の記事だけ取得する
+- 自分の記事だけ編集できるようにする
+
+### ログイン状態の管理
+
+ログインしているユーザーだけが記事を作成・編集できるようにします。
+
+そのため、Supabaseでログイン状態を確認する処理が必要です。
+
+### Markdownエディタ
+
+最初は本格的なエディタを作らず、textareaにMarkdownを書いて、プレビューで表示するだけにします。
+
+```txt
+左: Markdown入力
+右: プレビュー表示
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+この形なら比較的作りやすいです。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### セキュリティルール
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+最低限、以下を守ります。
 
-## Learn More
+- ログインしている人だけ記事を書ける
+- 自分の記事だけ編集・削除できる
+- 公開記事は誰でも読める
+- 非公開記事は作者だけ読める
 
-To learn more about Next.js, take a look at the following resources:
+## 最初のゴール
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+まずは以下を完成させます。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```txt
+ログインしたユーザーがMarkdown記事を投稿でき、
+トップページに公開記事が一覧表示され、
+記事詳細ページで本文を読める。
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ここまでできれば、ミニZennブログの土台は完成です。
