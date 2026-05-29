@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { ThemeProvider } from 'next-themes'
 import './globals.css'
+import Header from "@/components/header"
 
 export const metadata: Metadata = {
   title: 'Hexanote',
@@ -21,6 +22,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <Header />
           {children}
         </ThemeProvider>
       </body>
