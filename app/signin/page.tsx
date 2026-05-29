@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { JSX, SVGProps } from "react";
+import { useState } from "react"
+import { useRouter } from "next/navigation";
 
 const GitHubIcon = (
   props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>
@@ -45,13 +47,27 @@ const Logo = (props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>) => (
 );
 
 export default function LoginPage() {
-  const supabase = createClient()
+  const supabase = createClient();
+  const router = useRouter();
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [error, setError] = useState<string>("");
+
+  const loginEmail = async () => {
+    const {error} = await supabase.auth.signInWithPassword({email, password});
+    if (error) {
+      setError(error.message)
+      return
+    }
+
+    router.push('/');
+  };
 
   const loginWithGitHub = async () => {
     await supabase.auth.signInWithOAuth({
       provider: 'github',
       options: {
-        redirectTo: `${location.origin}/auth/callback`
+        redirectTo: `${location.origin}`
       }
     })
   }
@@ -66,12 +82,7 @@ export default function LoginPage() {
   }
 
   return (
-    // <div>
-    //   <h1>ログイン</h1>
-    //   <Button onClick={loginWithGitHub}>GitHubでログイン</Button>
-    //   <Button onClick={loginWithGoogle}>Googleでログイン</Button>
-    // </div>
-    <div className="flex items-center justify-center min-h-dvh">
+    <div className="flex items-center justify-center">
       <div className="flex flex-1 flex-col justify-center px-4 py-10 lg:px-6">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <div className="flex items-center space-x-1.5">
@@ -89,7 +100,7 @@ export default function LoginPage() {
           <p className="text-pretty mt-2 text-sm text-muted-foreground dark:text-muted-foreground">
             Don&apos;t have an account?{" "}
             <a
-              href="#"
+              href="signup"
               className="font-medium text-primary hover:text-primary/90 dark:text-primary hover:dark:text-primary/90"
             >
               Sign up
@@ -144,6 +155,7 @@ export default function LoginPage() {
                 autoComplete="email"
                 placeholder="xxx@example.com"
                 className="mt-2"
+                onChange={(e) => setEmail(e.currentTarget.value)}
               />
             </div>
             <div>
@@ -160,9 +172,10 @@ export default function LoginPage() {
                 autoComplete="password"
                 placeholder="********"
                 className="mt-2"
+                onChange={(e) => setPassword(e.currentTarget.value)}
               />
             </div>
-            <Button type="submit" className="mt-4 w-full py-2 font-medium">
+            <Button type="button" className="mt-4 w-full py-2 font-medium" onClick={loginEmail}>
               Sign in
             </Button>
           </form>
