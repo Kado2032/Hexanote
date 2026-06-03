@@ -2,11 +2,6 @@ import { createClient } from '@/lib/supabase-server'
 import { DeleteButton } from '@/components/delete-button'
 import {
   Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { MDXRemote } from 'next-mdx-remote/rsc'
@@ -14,6 +9,7 @@ import rehypeHighlight from 'rehype-highlight'
 import 'highlight.js/styles/github-dark.css'
 import remarkGfm from 'remark-gfm'
 import { CodeBlock } from '@/components/mdx-code-block'
+import { BookmarkButton } from '@/components/bookmark-button'
 
 type Props = {
   params: Promise<{
@@ -51,6 +47,16 @@ export default async function ArticlePage({ params }: Props) {
     return <div>記事が見つかりませんでした</div>
   }
 
+  // ユーザーがすでにブックマーク済みか確認
+  const { data: bookmark } = user ? await supabase
+    .from("bookmarks")
+    .select("id")
+    .eq("article_id", articleId)
+    .eq("user_id", user.id)
+    .single() : { data: null }
+
+  const initialBookmarked = !!bookmark
+
   const isOwner = user?.id === article.user_id;
 
   return (
@@ -63,6 +69,9 @@ export default async function ArticlePage({ params }: Props) {
           </a>
           <DeleteButton articleId={articleId} />
         </div>
+      )}
+      {user && (
+        <BookmarkButton articleId={articleId} initialBookmarked={initialBookmarked} />
       )}
       <p className='text-sm text-muted-foreground mt-2'>
         by <a href={`/${userId}/articles`}>{article.profiles?.name}</a>

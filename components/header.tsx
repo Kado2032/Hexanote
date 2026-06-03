@@ -2,10 +2,8 @@
 import { createClient } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import { Field, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { ButtonGroup } from "@/components/ui/button-group"
 import { useEffect, useState } from 'react'
+
 
 export default function Header() {
   const supabase = createClient()
