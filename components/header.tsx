@@ -11,18 +11,21 @@ export default function Header() {
   const supabase = createClient()
   const router = useRouter()
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
+  const [userId, setUserId] = useState<string | null>(null);
 
  useEffect(() => {
     // 初回ログイン状態
     const checkSession = async () => {
         const {data: {session}} = await supabase.auth.getSession();
         setIsLoggedIn(!!session);
+        setUserId(session?.user?.id ?? null); 
     }
     checkSession();
 
     // ログイン・ログアウトの変化を監視
     const {data: {subscription}} = supabase.auth.onAuthStateChange((_event, session) => {
         setIsLoggedIn(!!session);
+        setUserId(session?.user?.id ?? null); 
     });
 
     return () => subscription.unsubscribe();
@@ -37,19 +40,18 @@ export default function Header() {
     router.push("/articles/new");
   };
 
+  const handleMyPage = () => {
+    router.push(`/${userId}/articles`);
+  }
+
   return (
     <header className="border-b px-6 py-3 flex items-center justify-between">
       <a href="/" className="font-bold text-xl">Hexanote</a>
       <div className='flex'>
-        <Field className='w-70 mr-5'>
-          <ButtonGroup>
-            <Input onSubmit={() => console.log("hell")} id="input-button-group" placeholder="Type to search..." />
-            <Button variant="outline">Search</Button>
-          </ButtonGroup>
-        </Field>
         {isLoggedIn ? (
           <div>
             <Button className='mr-5' onClick={handleNewPost}>New Post</Button>
+            <Button onClick={handleMyPage} className="mr-5">MyPage</Button>
             <Button onClick={handleSignout} variant="outline" size="sm">
                 Log Out
             </Button>
