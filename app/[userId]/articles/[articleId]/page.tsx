@@ -65,7 +65,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       )}
       <p className='text-sm text-muted-foreground mt-2'>
-        by {article.profiles?.name}
+        by <a href={`/${userId}/articles`}>{article.profiles?.name}</a>
       </p>
       <div className='mt-6'>
         <Card size="sm" className="mx-auto w-full mb-10 p-10 prose prose-invert max-w-none">
